@@ -1,0 +1,142 @@
+<div class="page">
+  <h2 class="page-title">Профиль</h2>
+
+  <div class="profile-wrapper" *ngIf="me; else needLogin">
+    <div class="profile-top">
+      <img
+        class="profile-avatar"
+        [src]="profileAvatarSrc"
+        alt="avatar"
+        (error)="onProfileAvatarError()"
+      />
+
+      <div class="profile-header-row">
+        <div class="profile-fields">
+          <h3 class="profile-name">{{ me.fullName }}</h3>
+          <p class="profile-subtle">{{ me.email }}</p>
+          <p *ngIf="me.birthDate || birthDate" class="profile-dob-inline">
+            Дата рождения: {{ me.birthDate || birthDate }}
+          </p>
+        </div>
+
+        <button
+          *ngIf="isOwner"
+          class="profile-fab"
+          (click)="showEdit = !showEdit"
+          aria-label="Редактировать профиль"
+        >
+          ⋮
+        </button>
+      </div>
+    </div>
+
+    <div class="profile-block my-posts">
+      <div class="posts-header-row">
+        <h3>Посты</h3>
+        <select
+          [(ngModel)]="sortOrder"
+          (change)="applySort()"
+          class="post-sort-select"
+          aria-label="Порядок сортировки постов"
+        >
+          <option value="new">Сначала новые</option>
+          <option value="old">Сначала старые</option>
+        </select>
+      </div>
+
+      <div *ngIf="!myPosts.length">Пока нет.</div>
+      <div *ngFor="let n of myPosts" class="post">
+        <div>{{ n.text }}</div>
+        <small *ngIf="n.createdAt">{{ n.createdAt | date: 'short' }}</small>
+      </div>
+    </div>
+
+    <div class="profile-block friends-block">
+      <div class="friends-header">
+        <h3>Друзья</h3>
+        <button
+          *ngIf="isOwner"
+          class="friends-add-btn"
+          (click)="addFriendMode = !addFriendMode"
+          aria-label="Добавить друга"
+        >
+          +
+        </button>
+      </div>
+
+      <div *ngIf="isOwner && addFriendMode" class="friends-add-panel">
+        <input
+          type="text"
+          [(ngModel)]="friendInput"
+          placeholder="id (u3) или email друга"
+        />
+        <button (click)="onAddFriend()">Добавить</button>
+      </div>
+
+      <div *ngIf="!friends.length && !addFriendError" style="margin-top: 10px;">
+        Друзей пока нет.
+      </div>
+      <p *ngIf="addFriendError" class="error">{{ addFriendError }}</p>
+
+      <div class="friends-grid" *ngIf="friends.length">
+        <a
+          class="friend-card"
+          *ngFor="let f of friends"
+          [routerLink]="['/users', f.id]"
+        >
+          <img
+            class="avatar"
+            [src]="f._avatarSrc || ('/static/avatars/' + f.id + '.jpg')"
+            alt="avatar"
+            (error)="onFriendAvatarError($event)"
+          />
+          <div class="friend-name">{{ f.fullName }}</div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #needLogin>
+    <p>Нужно войти.</p>
+  </ng-template>
+
+  <div class="profile-panel" *ngIf="showEdit && isOwner">
+    <h3>Редактировать профиль</h3>
+
+    <label>
+      Имя
+      <input [(ngModel)]="me.fullName" />
+    </label>
+
+    <label>
+      Дата рождения
+      <input type="date" [(ngModel)]="birthDate" />
+    </label>
+
+    <label>
+      Аватар (URL)
+      <input
+        [(ngModel)]="avatarUrl"
+        (ngModelChange)="onAvatarUrlInput($event)"
+        placeholder="https://... или /static/avatars/5.jpg"
+      />
+    </label>
+
+    <div style="margin: 8px 0;">
+      <img
+        style="width: 56px; height: 56px; border-radius: 16px; object-fit: cover; background: #d1d5db;"
+        [src]="previewAvatarSrc"
+        alt="preview"
+        (error)="onPreviewAvatarError($event)"
+      />
+    </div>
+
+    <div class="panel-actions" style="display: flex; gap: 8px; justify-content: flex-end;">
+      <button (click)="saveProfile()">Сохранить</button>
+      <button class="btn-secondary" (click)="showEdit = false">Отмена</button>
+      <button class="btn-danger" (click)="clearAvatar()">Удалить аватар</button>
+    </div>
+
+    <p *ngIf="msg" class="saved-msg">{{ msg }}</p>
+  </div>
+</div>

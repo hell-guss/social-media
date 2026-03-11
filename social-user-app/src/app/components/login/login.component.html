@@ -1,0 +1,5 @@
+<h2>Вход</h2>
+<p><label>Email: <input [(ngModel)]="email" type="email" placeholder="you@example.com"></label></p>
+<p><label>Пароль: <input [(ngModel)]="password" type="password"></label></p>
+<button (click)="submit()">Войти</button>
+<p *ngIf="err" style="color:#c00">{{ err }}</p>

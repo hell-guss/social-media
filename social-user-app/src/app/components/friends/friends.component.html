@@ -1,0 +1,26 @@
+<div class="page page-friends">
+  <h2 class="page-title">Друзья</h2>
+
+  <p *ngIf="loading">Загрузка...</p>
+
+  <ng-container *ngIf="!loading">
+    <div *ngIf="list && list.length; else nofriends" class="friends-list">
+      <div class="friend-pill" *ngFor="let f of list; trackBy: trackId">
+        <img
+          class="pill-avatar"
+          [src]="avatarFor(f)"
+          alt=""
+          (error)="onAvatarError($event)"
+        />
+        <div class="pill-text">
+          <div class="pill-name">{{ f.fullName }}</div>
+          <div class="pill-subtle">{{ f.email }}</div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #nofriends>
+    <p>Нет друзей</p>
+  </ng-template>
+</div>

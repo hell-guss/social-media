@@ -1,0 +1,29 @@
+<div class="page page-users">
+  <h2 class="page-title">Пользователи</h2>
+
+  <p *ngIf="loading">Загрузка...</p>
+
+  <ng-container *ngIf="!loading">
+    <div *ngIf="list && list.length; else empty" class="card-grid">
+      <div class="user-card" *ngFor="let u of list; trackBy: trackId">
+        <div class="user-card-header">
+          <img
+            class="avatar"
+            [src]="avatarFor(u)"
+            alt="avatar"
+            (error)="onAvatarError($event)"
+          />
+          <div>
+            <div class="name">
+              <a [routerLink]="['/users', u.id]">{{ u.fullName }}</a>
+            </div>
+            <div class="email">{{ u.email || 'no-email' }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <ng-template #empty>
+      <p>Пока пользователей нет</p>
+    </ng-template>
+  </ng-container>
+</div>

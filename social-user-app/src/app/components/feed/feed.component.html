@@ -1,0 +1,29 @@
+<div class="page page-feed">
+  <h2 class="page-title">Лента</h2>
+
+  <p *ngIf="loading">Загружаем...</p>
+  <p *ngIf="!loading && !items.length">Нет новостей</p>
+
+  <div *ngFor="let n of items" class="feed-item">
+    <div class="pill-head">
+      <img
+        class="pill-avatar"
+        [src]="avatarFor(n)"
+        alt=""
+        (error)="onAvatarError($event)"
+      />
+      <div class="pill-text">
+        <div class="pill-name">
+          {{ n.author?.fullName || 'Неизвестный автор' }}
+        </div>
+        <div *ngIf="n.createdAt" class="pill-subtle">
+          {{ n.createdAt | date: 'short' }}
+        </div>
+      </div>
+    </div>
+
+    <div class="feed-text">
+      {{ n.text }}
+    </div>
+  </div>
+</div>

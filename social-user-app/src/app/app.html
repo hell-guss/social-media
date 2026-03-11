@@ -1,0 +1,16 @@
+<nav style="padding: 10px 16px; border-bottom: 1px solid #ddd; background: #f7f7f9;">
+  <a routerLink="/">Лента</a>
+  <a routerLink="/add" style="margin-left: 14px;">Добавить новость</a>
+  <a routerLink="/friends" style="margin-left: 14px;">Друзья</a>
+  <a routerLink="/chat" style="margin-left: 14px;">Чат</a>
+  <a routerLink="/users" style="margin-left: 14px;">Пользователи</a>
+  <a routerLink="/profile" style="margin-left: 14px;">Профиль</a>
+
+  <a *ngIf="!session.isAuth()" routerLink="/auth" style="margin-left: 14px;">Вход/Регистрация</a>
+  <button *ngIf="session.isAuth()" (click)="session.signOut()" style="margin-left: 14px;">Выход</button>
+  <a *ngIf="session.role() === 'admin'" [href]="session.adminUrl()" target="_blank" style="margin-left: 14px;">
+    Администрирование
+  </a>
+</nav>
+
+<router-outlet></router-outlet>

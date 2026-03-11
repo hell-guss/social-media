@@ -1,0 +1,4 @@
+<h2>Добавить новость</h2>
+<textarea [(ngModel)]="text" rows="4" cols="40" placeholder="Что нового?"></textarea><br>
+<button (click)="submit()">Опубликовать</button>
+<p *ngIf="saved">Опубликовано!</p>

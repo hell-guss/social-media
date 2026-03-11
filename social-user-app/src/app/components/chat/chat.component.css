@@ -1,0 +1,39 @@
+.chat-wrap {
+  display: flex;
+  gap: 18px;
+}
+
+.chat-left {
+  flex: 0 0 210px;
+}
+
+.chat-right {
+  flex: 1;
+}
+
+.chat-window {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(35, 48, 90, 0.05);
+  padding: 10px 12px;
+  height: 280px;
+  overflow-y: auto;
+  margin-bottom: 10px;
+}
+
+.chat-msg {
+  margin-bottom: 6px;
+}
+
+.chat-msg b {
+  margin-right: 6px;
+}
+
+.chat-input {
+  display: flex;
+  gap: 8px;
+}
+
+.chat-input input {
+  flex: 1;
+}

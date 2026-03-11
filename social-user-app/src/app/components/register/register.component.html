@@ -1,0 +1,7 @@
+<h2>Регистрация</h2>
+<p><label>Имя: <input [(ngModel)]="fullName" placeholder="ФИО"></label></p>
+<p><label>Email: <input [(ngModel)]="email" type="email" placeholder="you@example.com"></label></p>
+<p><label>Пароль: <input [(ngModel)]="password" type="password" placeholder="не короче 6 символов"></label></p>
+<button (click)="submit()">Зарегистрироваться</button>
+<p *ngIf="saved">Готово!</p>
+<p *ngIf="err" style="color:#c00">{{ err }}</p>

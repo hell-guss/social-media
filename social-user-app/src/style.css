@@ -1,0 +1,223 @@
+:root {
+  --bg: radial-gradient(circle at top, #eef3ff 0%, #dfe7ff 35%, #cfd6eb 80%);
+  --card-bg: #ffffff;
+  --card-radius: 18px;
+  --card-shadow: 0 10px 35px rgba(41, 51, 91, 0.09);
+  --accent: #6158ff;
+  --accent-soft: rgba(97, 88, 255, 0.12);
+  --danger: #d64545;
+  --text: #31364a;
+  --muted: #8289a3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #dcdfe4 0%, #c6c9cf 45%, #babdc3 100%);
+  min-height: 100vh;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+app-root nav,
+.navbar {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(6px);
+  display: flex;
+  gap: 1rem;
+  padding: 14px 32px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.navbar a {
+  font-weight: 500;
+}
+
+.navbar .right {
+  margin-left: auto;
+}
+
+.page {
+  max-width: 1180px;
+  margin: 22px auto 40px;
+  padding: 0 16px;
+}
+
+.page-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.toolbar {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  display: inline-flex;
+  gap: 8px;
+  padding: 5px 7px;
+  margin-bottom: 20px;
+}
+
+.toolbar button,
+.toolbar .tab {
+  background: transparent;
+  border: none;
+  padding: 5px 16px 6px;
+  border-radius: 999px;
+  font-weight: 500;
+  color: #3c4163;
+  cursor: pointer;
+}
+
+.toolbar .active {
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(11, 20, 74, 0.08);
+}
+
+.card-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  padding: 16px 16px 14px;
+}
+
+.btn,
+button {
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  padding: 6px 14px 7px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.15s;
+}
+
+.btn-secondary {
+  background: rgba(97, 88, 255, 0.15);
+  color: #333;
+}
+
+button:hover,
+.btn:hover {
+  filter: brightness(0.93);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select,
+textarea {
+  width: 100%;
+  border: 1px solid rgba(108, 115, 145, 0.3);
+  border-radius: 12px;
+  padding: 7px 10px;
+  font: inherit;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.list-section {
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(23, 35, 78, 0.05);
+  padding: 16px 16px;
+  margin-top: 16px;
+}
+
+a {
+  color: #4a4a6a;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #2f2f48;
+  text-decoration: underline;
+}
+
+.pill-head,
+.friend-pill {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(248, 249, 251, 0.85);
+  border-radius: 9999px;
+  padding: 10px 16px 10px 10px;
+}
+
+.pill-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  object-fit: cover;
+  background: #d9d9d9;
+  flex: 0 0 64px;
+}
+
+.pill-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pill-name {
+  font-weight: 700;
+  font-size: 18px;
+  color: #303043;
+}
+
+.pill-subtle {
+  font-size: 13px;
+  color: #7b7d88;
+}
+
+.page-feed .feed-item {
+  background: rgba(244, 245, 247, 0.7);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 18px;
+  box-shadow: 0 16px 28px rgba(0, 0, 0, 0.04);
+  padding: 14px 16px 12px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.page-feed .feed-text {
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 14px;
+  padding: 9px 10px;
+}
+
+.page-friends .friends-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.page-friends .friend-pill {
+  width: 420px;
+  max-width: 100%;
+}

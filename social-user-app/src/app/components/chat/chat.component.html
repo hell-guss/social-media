@@ -1,0 +1,25 @@
+<h2>ЛС-чат</h2>
+<p *ngIf="!session.userId()">Нужно войти.</p>
+
+<div *ngIf="session.userId()">
+  <p>
+    <label>Собеседник:
+      <select [(ngModel)]="targetId" (ngModelChange)="onTargetChange()">
+        <option [ngValue]="null">— выберите —</option>
+        <option *ngFor="let u of users" [ngValue]="u.id">{{ u.fullName }} ({{u.id}})</option>
+      </select>
+    </label>
+  </p>
+
+  <div *ngIf="targetId">
+    <div style="border:1px solid #ddd; padding:8px; height:240px; overflow:auto; margin-bottom:8px;">
+      <div *ngFor="let m of (msgsByChat[currentChatId()] || []); trackBy: trackMsg">
+        <b>{{ m.from === session.userId() ? 'Я' : 'Он/Она' }}</b>:
+        {{ m.text }}
+        <small>({{ m.ts | date:'shortTime' }})</small>
+      </div>
+    </div>
+    <input [(ngModel)]="text" placeholder="Сообщение" (keyup.enter)="send()" style="width:70%;">
+    <button (click)="send()">Отправить</button>
+  </div>
+</div>
